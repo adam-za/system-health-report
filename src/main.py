@@ -15,7 +15,7 @@ def gen_report():
         lines.append(text)
 
     # basic system info.
-    add("-" * 55)
+    add ("-" * 55)
     add(f"SYSTEM HEALTH REPORT")
     add(datetime.now().strftime('%Y-%m-%d %H:%M:%S')) # date and time for report.
     add(f"  HOSTNAME: {platform.node()}")
@@ -23,26 +23,28 @@ def gen_report():
     add ("-" * 55)
 
     # relevant CPU info.
-    add("\n[ CPU ]")
+    add("\n[ CPU ]\n")
     add(f"  BASIC USAGE: {psutil.cpu_percent(interval=1)}%")
     add(f"  PHYSICAL CORES: {psutil.cpu_count(logical=False)}")
     add(f"  LOGICAL CORES: {psutil.cpu_count()}")
     cpuFreq = psutil.cpu_freq()
     add(f"  CURRENT CLOCK SPEED: {cpuFreq.current:.0f} MHz")
-    add(f"  MAX CLOCK SPEED: {cpuFreq.max:.0f} MHz")
+    add(f"  MAX CLOCK SPEED: {cpuFreq.max:.0f} MHz\n")
 
     # relevant RAM info.
+    add ("-" * 55)
     systemMemory = psutil.virtual_memory()
-    add("\n[ SYSTEM MEMORY ]")
+    add("\n[ SYSTEM MEMORY ]\n")
     add(f"  TOTAL MEMORY: {bytes_to_gbytes(systemMemory.total)}GB")
     add(f"  MEMORY USAGE: {bytes_to_gbytes(systemMemory.used)}GB")
     add(f"                {systemMemory.percent}%")
-    add(f"  MEMORY AVAILABLE: {bytes_to_gbytes(systemMemory.available)}GB")
+    add(f"  MEMORY AVAILABLE: {bytes_to_gbytes(systemMemory.available)}GB\n")
     if systemMemory.percent > 85: 
-        add("CAUTION: MEMORY USAGE IS HIGH!!!") # possibly caused by memory leak or other issue.
+        add("CAUTION: MEMORY USAGE IS HIGH!!!\n") # possibly caused by memory leak or other issue.
 
     # relevant storage info.
-    add("\n[ SYSTEM STORAGE ]")
+    add ("-" * 55)
+    add("\n[ SYSTEM STORAGE ]\n")
     for p in psutil.disk_partitions():
         try:
             diskUsage = psutil.disk_usage(p.mountpoint)
@@ -50,25 +52,29 @@ def gen_report():
             add(f"  DISK SIZE: {bytes_to_gbytes(diskUsage.total)}GB")
             add(f"  USED: {bytes_to_gbytes(diskUsage.used)}GB")
             add(f"        {diskUsage.percent}%")
-            add(f"  AVAILABLE: {bytes_to_gbytes(diskUsage.free)}GB")
+            add(f"  AVAILABLE: {bytes_to_gbytes(diskUsage.free)}GB\n")
             if diskUsage.percent > 80:
-                add(f"CAUTION: DISK NEARLY FULL!!!") # important system functions such as backups may fail.
+                add(f"CAUTION: DISK NEARLY FULL!!!\n") # important system functions such as backups may fail.
         except PermissionError:
             pass
 
     # relevant networking info.
-    add("\n[ NETWORK ]")
+    add ("-" * 55)
+    add("\n[ NETWORK ]\n")
     for iface, addrs in psutil.net_if_addrs().items():
         for addr in addrs:
             if addr.family.name == "AF_INET":
                 add(f"  {iface:<20} {addr.address}")
+    add("\n")
 
     # system uptime info.
-    add("\n[ SYSTEM UPTIME ]")
+    add ("-" * 55)
+    add("\n[ SYSTEM UPTIME ]\n")
     lastBoot = datetime.fromtimestamp(psutil.boot_time())
     sysUptime = datetime.now() - lastBoot
     add(f"  LAST BOOT: {lastBoot.strftime('%Y-%m-%d %H:%M:%S')}")
-    add(f"  SYSTEM UPTIME: {sysUptime.days} DAYS, {sysUptime.seconds // 3600} HOURS, {(sysUptime.seconds % 3600) // 60} MINUTES ")
+    add(f"  SYSTEM UPTIME: {sysUptime.days} DAYS, {sysUptime.seconds // 3600} HOURS, {(sysUptime.seconds % 3600) // 60} MINUTES \n")
+    add ("-" * 55)
 
     completedReport = "\n".join(lines) # compile recorded info.
 
