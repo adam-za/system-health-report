@@ -15,9 +15,9 @@ def gen_report():
         lines.append(text)
 
     # basic system info.
-    add(datetime.now().strftime('%Y-%m-%d %H:%M:%S')) # date and time for report.
     add("-" * 55)
     add(f"SYSTEM HEALTH REPORT")
+    add(datetime.now().strftime('%Y-%m-%d %H:%M:%S')) # date and time for report.
     add(f"  HOSTNAME: {platform.node()}")
     add(f"  OPERATING SYSTEM: {platform.system()} {platform.release()}")
     add ("-" * 55)
@@ -36,7 +36,7 @@ def gen_report():
     add("\n[ SYSTEM MEMORY ]")
     add(f"  TOTAL MEMORY: {bytes_to_gbytes(systemMemory.total)}GB")
     add(f"  MEMORY USAGE: {bytes_to_gbytes(systemMemory.used)}GB")
-    add(f"                 {systemMemory.percent}%")
+    add(f"                {systemMemory.percent}%")
     add(f"  MEMORY AVAILABLE: {bytes_to_gbytes(systemMemory.available)}GB")
     if systemMemory.percent > 85: 
         add("CAUTION: MEMORY USAGE IS HIGH!!!") # possibly caused by memory leak or other issue.
